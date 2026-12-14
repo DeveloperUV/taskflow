@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — a focused workspace for managing tasks and projects.">
+  <title>TaskFlow — Your work, in flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>taskflow<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-view="all"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#tasks" data-view="all"><span class="nav-icon">☷</span> All tasks <span class="nav-count" id="nav-task-count">0</span></a>
+        <a class="nav-link" href="#today" data-view="today"><span class="nav-icon">◷</span> Today</a>
+        <a class="nav-link" href="#important" data-view="important"><span class="nav-icon">☆</span> Important</a>
+      </nav>
+
+      <div class="sidebar-section-heading"><span>MY PROJECTS</span><button class="icon-button tiny" id="add-project-btn" aria-label="Add project" title="Add project">+</button></div>
+      <div class="project-nav" id="project-nav">
+        <button class="project-link active" data-project="all"><span class="project-dot all-dot"></span> All projects</button>
+        <button class="project-link" data-project="Work"><span class="project-dot work-dot"></span> Work</button>
+        <button class="project-link" data-project="Personal"><span class="project-dot personal-dot"></span> Personal</button>
+        <button class="project-link" data-project="Learning"><span class="project-dot learning-dot"></span> Learning</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="focus-card">
+          <div class="focus-spark">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Keep your focus on what matters today.</p>
+        </div>
+        <button class="nav-link settings-link" id="theme-toggle"><span class="nav-icon" id="theme-icon">◐</span> Toggle appearance</button>
+        <div class="profile">
+          <div class="avatar">U</div>
+          <div><strong>Your workspace</strong><span>Personal plan</span></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="page-breadcrumb">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="date-label" id="current-date"></div>
+          <button class="avatar top-avatar" aria-label="Profile">U</button>
+        </div>
+      </header>
+
+      <section class="page-content" id="overview">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL WORKSPACE</div>
+            <h1 id="welcome-title">Make today <span>count.</span></h1>
+            <p class="subtitle">A little progress each day adds up to big results.</p>
+          </div>
+          <button class="primary-button" id="open-task-modal"><span>＋</span> Add new task</button>
+        </div>
+
+        <section class="stats-grid" aria-label="Task statistics">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▤</span></div>
+            <div class="stat-value" id="total-tasks">0</div>
+            <div class="stat-foot"><span class="stat-muted">Across all projects</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div>
+            <div class="stat-value" id="completed-tasks">0</div>
+            <div class="stat-foot"><span class="positive-dot"></span><span class="stat-muted">Tasks finished</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>In progress</span><span class="stat-icon orange">◷</span></div>
+            <div class="stat-value" id="pending-tasks">0</div>
+            <div class="stat-foot"><span class="stat-muted">Still on your list</span></div>
+          </article>
+          <article class="stat-card progress-stat">
+            <div class="stat-top"><span>Completion rate</span><span class="stat-icon blue">↗</span></div>
+            <div class="stat-value"><span id="progress-percentage">0</span><small>%</small></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+          </article>
+        </section>
+
+        <section class="content-panel" id="tasks">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker">YOUR TASKS</div>
+              <h2 id="task-heading">Tasks <span id="visible-task-count">0</span></h2>
+            </div>
+            <div class="panel-tools">
+              <label class="search-box"><span>⌕</span><input type="search" id="task-search" placeholder="Search tasks..." aria-label="Search tasks"></label>
+              <select id="task-filter" aria-label="Filter tasks">
+                <option value="all">All tasks</option>
+                <option value="pending">In progress</option>
+                <option value="completed">Completed</option>
+                <option value="high">High priority</option>
+              </select>
+              <select id="task-sort" aria-label="Sort tasks">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="priority">Priority</option>
+                <option value="alphabetical">A to Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="task-list" id="task-list" aria-live="polite"></div>
+          <div class="panel-footer"><span id="task-footer-text">Your tasks, all in one place.</span><button class="text-button" id="clear-completed">Clear completed</button></div>
+        </section>
+
+        <footer class="app-footer"><span>Made for focused work.</span><span>TaskFlow <b>·</b> Stay in your flow</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="task-modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><div><div class="section-kicker">TASK DETAILS</div><h2 id="modal-title">Create a task</h2></div><button class="icon-button" id="close-task-modal" aria-label="Close dialog">×</button></div>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <label class="field-label" for="task-title">Task name</label>
+        <input class="form-input" id="task-title" name="title" maxlength="90" placeholder="e.g. Prepare project presentation" required>
+        <div class="form-row">
+          <div class="field-group"><label class="field-label" for="task-priority">Priority</label><select class="form-input" id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+          <div class="field-group"><label class="field-label" for="task-project">Project</label><select class="form-input" id="task-project"><option>Work</option><option>Personal</option><option>Learning</option></select></div>
+        </div>
+        <label class="field-label" for="task-due">Due date <span class="optional">(optional)</span></label>
+        <input class="form-input" type="date" id="task-due">
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancel-task">Cancel</button><button class="primary-button" type="submit" id="save-task-btn">Create task</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
